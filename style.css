@@ -29,29 +29,23 @@ h1 { margin: 0; font-size: clamp(1.3rem, 4vw, 1.8rem); line-height: 1.2; letter-
 .subtitle { margin: 4px 0 0; color: var(--muted); font-size: .96rem; }
 .header-buttons { margin-left: auto; }
 .header-button { min-height: 48px; padding: 12px 20px; border: 1px solid #cbd5e1; border-radius: 11px; background: #fff; font-weight: 750; cursor: pointer; }
-.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 8px 26px rgb(15 23 42 / 5%); }
 .status-panel { padding: 26px; }
-.question-panel { padding: clamp(20px, 4vw, 34px); }
 .question-number { margin-bottom: 18px; color: var(--primary); font-size: .86rem; font-weight: 800; letter-spacing: .04em; }
 .question-images { display: flex; flex-direction: column; align-items: center; gap: 14px; margin: 0 0 24px; }
 .question-images img { display: block; width: auto; max-width: 100%; max-height: 58vh; object-fit: contain; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
-.question-text { margin: 0 0 22px; font-size: clamp(1.1rem, 2.8vw, 1.35rem); line-height: 1.45; font-weight: 720; white-space: pre-line; }
+.question-panel { margin: 0 0 22px; padding: 0 16px; }
+.question-text { line-height: 1.45; white-space: pre-line; }
+#question-number { font-weight: bold; }
 .answers { display: grid; gap: 11px; }
-.answer-button { display: flex; align-items: flex-start; gap: 13px; width: 100%; min-height: 54px; padding: 14px 16px; border: 1px solid #cbd5e1; border-radius: 12px; color: var(--ink); background: #fff; text-align: left; cursor: pointer; transition: border-color .15s, background .15s, transform .15s; }
-.answer-button:hover:not(:disabled) { border-color: var(--primary); background: #f8faff; }
+.answer-button { width: 100%; min-height: 54px; padding: 14px 16px; border: 1px solid #cbd5e1; border-radius: 12px; color: var(--ink); background: var(--background); text-align: left; cursor: pointer; transition: border-color .15s, background .15s, transform .15s; }
 .answer-button:focus-visible, .primary-button:focus-visible { outline: 3px solid #93c5fd; outline-offset: 3px; }
-.answer-letter { display: grid; place-items: center; flex: 0 0 27px; width: 27px; height: 27px; margin-top: -1px; border-radius: 8px; background: #edf2f7; font-size: .87rem; font-weight: 800; }
-.answer-copy { min-width: 0; white-space: pre-line; }
+.answer-letter { font-weight: bold; }
 .answer-button:disabled { cursor: default; }
 .answer-button.is-correct { border-color: #6ac69a; background: var(--success-bg); color: #14532d; }
-.answer-button.is-correct .answer-letter { background: #c7f0d8; }
 .answer-button.is-wrong { border-color: #f2a19a; background: var(--danger-bg); color: #7f1d1d; }
-.answer-button.is-wrong .answer-letter { background: #ffd9d5; }
 .primary-button { min-height: 48px; padding: 12px 20px; border: 0; border-radius: 11px; color: #fff; background: var(--primary); font-weight: 750; cursor: pointer; }
-.primary-button:hover:not(:disabled) { background: var(--primary-dark); }
 .primary-button:disabled { opacity: .42; cursor: not-allowed; }
-.secondary-button { min-height: 48px; padding: 12px 20px; border: 1px solid #cbd5e1; border-radius: 12px; color: var(--ink); background: #fff; text-align: center; cursor: pointer; transition: border-color .15s, background .15s, transform .15s; }
-.secondary-button:hover:not(:disabled) { background: #eee; }
+.secondary-button { min-height: 48px; padding: 12px 20px; border: 1px solid #cbd5e1; border-radius: 12px; color: var(--ink); background: var(--background); text-align: center; cursor: pointer; transition: border-color .15s, background .15s, transform .15s; }
 .secondary-button:disabled { opacity: .42; cursor: not-allowed; }
 footer { margin: 14px 4px 0; color: var(--muted); font-size: .88rem; text-align: center; }
 .results-panel { padding: 36px 24px; text-align: center; }
@@ -68,12 +62,11 @@ footer { margin: 14px 4px 0; color: var(--muted); font-size: .88rem; text-align:
   .actions button { padding-left: 14px; padding-right: 14px; }
 }
 @media (max-width: 610px) {
-  .site-header { flex-wrap: wrap; }
+  #header-icon, #header-text { display: none; }
   .actions { justify-content: space-between; }
   .actions button { padding: 8px 20px; min-height: 32px; }
 }
 @media (max-width: 560px) {
-  .app-shell { padding: 18px 12px 30px; }
   .site-header { margin-bottom: 20px; flex-wrap: wrap; }
   .brand-mark { width: 42px; height: 42px; flex-basis: 42px; border-radius: 12px; }
   .question-panel { border-radius: 14px; }

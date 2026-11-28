@@ -2,6 +2,7 @@ const els = {
   loading: document.querySelector('#loading'),
   quiz: document.querySelector('#quiz'),
   images: document.querySelector('#question-images'),
+  questionNumber: document.querySelector('#question-number'),
   questionText: document.querySelector('#question-text'),
   answers: document.querySelector('#answers'),
   nextButton: document.querySelector('#next-button'),
@@ -39,7 +40,8 @@ function setCurrentIndex(currentIndex) {
 function renderQuestion() {
   const currentIndex = getCurrentIndex();
   const question = questions[currentIndex];
-  els.questionText.textContent = `${question.id}) ${question.text}`;
+  els.questionNumber.textContent = `${question.id})`;
+  els.questionText.textContent = question.text;
   els.nextButton.disabled = currentIndex >= questions.length - 1;
   els.prevButton.disabled = currentIndex <= 0;
   els.firstButton.disabled = currentIndex === 0;
@@ -69,7 +71,7 @@ function renderQuestion() {
     button.className = 'answer-button';
     const letter = document.createElement('span');
     letter.className = 'answer-letter';
-    letter.textContent = `${answer.id})`;
+    letter.textContent = `${answer.id}) `;
     const copy = document.createElement('span');
     copy.className = 'answer-copy';
     copy.textContent = answer.text;
