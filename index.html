@@ -31,14 +31,20 @@
     <section id="loading" class="status-panel">Načítám otázky…</section>
 
     <section id="quiz" hidden>
-      <article>
+      <article id="question-card">
         <div id="question-images" hidden></div>
         <div class="question-panel">
+          <button id="mark-button" class="mark-button" type="button" aria-pressed="false">☆</button>
           <span id="question-number"></span>
           <span id="question-text"></span>
         </div>
         <div id="answers" role="group"></div>
       </article>
+
+      <section id="empty" class="status-panel" hidden>Nemáte označenou žádnou otázku. Zobrazte všechny otázky a označte je hvězdičkou ☆ nebo klávesou M.</section>
+
+      <p class="filter-bar"><button id="filter-button" class="link-button" type="button" title="Přepnout filtr (F)"></button></p>
+
       <footer>Zdroj: <a href="https://mv.gov.cz/zbrojni-opravneni">https://mv.gov.cz/zbrojni-opravneni</a></footer>
     </section>
   </main>

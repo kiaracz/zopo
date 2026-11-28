@@ -12,6 +12,7 @@
   --danger-bg: #fff0ef;
   --danger-border: #f2a19a;
   --danger-ink: #7f1d1d;
+  --star: #eab308;
 }
 html { min-height: 100%; background: var(--background); }
 body {
@@ -29,16 +30,21 @@ h1 { margin: 0; font-size: clamp(1.3rem, 4vw, 1.8rem); line-height: 1.2; letter-
 .subtitle { margin: 4px 0 0; color: var(--muted); font-size: .96rem; }
 .actions { display: flex; gap: 8px; justify-content: flex-end; flex-grow: 4; }
 .status-panel { padding: 26px; }
+.filter-bar { margin: 26px 0 0; text-align: center; }
 #question-images { display: flex; flex-direction: column; align-items: center; gap: 14px; margin: 0 0 24px; }
 #question-images img { display: block; width: auto; max-width: 100%; max-height: 58vh; object-fit: contain; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
-.question-panel { margin: 0 0 20px; padding: 0 16px; }
+/* flow-root keeps the floated star inside the panel when the question is short */
+.question-panel { display: flow-root; margin: 0 0 20px; padding: 0 16px; }
 #question-number { font-weight: bold; }
 #answers { display: grid; gap: 11px; }
 .answer-button, .secondary-button { border: 1px solid var(--line); border-radius: 12px; color: var(--ink); background: var(--background); cursor: pointer; transition: border-color .15s, background .15s; }
 .answer-button { width: 100%; min-height: 54px; padding: 14px 16px; text-align: left; }
 .secondary-button { min-height: 48px; padding: 12px 20px; text-align: center; }
 .primary-button { min-height: 48px; padding: 12px 20px; border: 0; border-radius: 11px; color: #fff; background: var(--primary); font-weight: 750; cursor: pointer; }
-.answer-button:focus-visible, .primary-button:focus-visible { outline: 3px solid #93c5fd; outline-offset: 3px; }
+.mark-button { float: right; margin: -4px 0 0 12px; padding: 2px 6px; border: 0; border-radius: 10px; background: none; color: var(--muted); font-size: 1.6rem; line-height: 1; cursor: pointer; transition: color .15s; }
+.mark-button[aria-pressed="true"] { color: var(--star); }
+.link-button { padding: 6px; border: 0; background: none; color: var(--primary); font-size: .9rem; text-decoration: underline; cursor: pointer; }
+.answer-button:focus-visible, .primary-button:focus-visible, .mark-button:focus-visible, .link-button:focus-visible { outline: 3px solid #93c5fd; outline-offset: 3px; }
 .answer-button:disabled { cursor: default; }
 .primary-button:disabled, .secondary-button:disabled { opacity: .42; cursor: not-allowed; }
 .answer-letter { font-weight: bold; }
