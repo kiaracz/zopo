@@ -72,7 +72,11 @@ function toggleMark() {
   // into its place; at the end of the list we fall back to the previous question
   buildView();
   clampCurrentIndex();
-  renderQuestion();
+  if (isFiltered()) {
+    renderQuestion();
+  } else {
+    renderControls();
+  }
 }
 
 function toggleFilter() {
