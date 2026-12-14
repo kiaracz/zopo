@@ -231,12 +231,12 @@ els.lastButton.addEventListener('click', () => {
 });
 
 els.rewButton.addEventListener('click', () => {
-  setCurrentIndex(Math.max(0, (Math.floor(getCurrentIndex() / 50) * 50) - 1));
+  setCurrentIndex(Math.max(0, (Math.floor((getCurrentIndex() - 1) / 50) * 50)));
   renderQuestion();
 });
 
 els.ffwButton.addEventListener('click', () => {
-  setCurrentIndex(Math.min(view.length, (Math.floor((getCurrentIndex() + 1) / 50) + 1) * 50) - 1);
+  setCurrentIndex(Math.min(view.length, (Math.floor((getCurrentIndex()) / 50) + 1) * 50));
   renderQuestion();
 });
 
